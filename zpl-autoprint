@@ -114,7 +114,7 @@ lpstat -p "$PRINTER" >/dev/null 2>&1 || log "warning: CUPS printer '$PRINTER' no
 
 log "watching $WATCH_DIR for .zpl files -> $PRINTER"
 
-inotifywait -m -q -e close_write -e moved_to --format '%w%f' -- "$WATCH_DIR" |
+inotifywait -m -q -e close_write -e moved_to --format '%f' -- "$WATCH_DIR" |
     while IFS= read -r file; do
-        handle "$file"
+        handle "${WATCH_DIR%/}/$file"
     done
